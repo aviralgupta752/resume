@@ -7,33 +7,28 @@ stated qualitatively rather than with an invented number. Experience is sorted b
 
 # Aviral Gupta
 
-Software Engineer 2 - Developer Productivity & Platform Infrastructure
+Software Engineer 2 - Test Infrastructure & Developer Productivity
 
 guptaavi352@gmail.com | +91 7726924322 | India | linkedin.com/in/aviral-gupta-754341152
 
 ## Summary
 
-Software Engineer 2 on Postman's Developer Productivity & Platform Infrastructure team. Over 3+ years, built the core CI/CD platforms, performance regression gates, and AI-driven developer tooling supporting 200+ engineers across 20 squads shipping ~45 PRs daily across Postman's web and Electron desktop apps. Specializes in transforming slow, non-deterministic build and test workflows into high-throughput, self-serve developer platforms.
-
-## Recognition
-
-> "Operated like a one-man army across multiple initiatives, embracing AI technologies into practical offerings... central to shifting Test Infra from a blocker to an enabler of feature releases."
-> - [Salil Gupta](https://www.linkedin.com/in/salil-gupta-33247a22/), Engineering Manager, Postman ([View quarterly reviews](https://aviralgupta752.github.io/Aviral-Resume/))
+Software Engineer at Postman on the Test Infrastructure & Developer Productivity team. Over 3.5 years, focused on improving the developer experience of testing and shipping reliable Postman web and desktop applications. Built robust CI/CD pipelines, custom AI skills, and MCP servers to help engineers write, debug, and maintain tests efficiently, while eliminating test flakiness and ensuring releases are automated and dependable.
 
 ## Experience
 
 ### Postman - Software Engineer 2
-Developer Productivity & Platform Infrastructure | India | Jan 2023 - Present
+Test Infrastructure & Developer Productivity | India | Jan 2023 - Present
 
-- **Core CI/CD & Test Platform Migration:** Migrated legacy WebdriverIO suite to Playwright, eliminating CJS transpilation layers and enabling native ES with Chrome DevTools Protocol (CDP) execution (~2x faster than ChromeDriver hops); packaged core capabilities into a modular automations library and integrated agent-scaffolded spec generation to cut new-spec authoring by ~80% (~1 story point -> ~30-60 min).
-- **Change-Based Selective Test Execution:** Architected selective test execution across 45+ daily PRs: dynamically mapped changed code to affected suites by extracting V8 coverage chunk hashes and resolving source-maps to executed lines, eliminating full-suite overhead on incremental PRs and catching ~90% of regressions pre-merge.
-- **AI-Driven Triage & MCP Server:** Shipped test-infra-mcp-server and LLM agents to provide on-demand test triggering, squad-level flakiness tracking, and automated root-cause triage of consistent test failures using New Relic telemetry; processes 70-140 failure tickets weekly and autonomously resolves ~70% without human intervention.
-- **E2E Coverage Signals (AI Risk Platform):** Designed E2E Coverage Signals, an automated risk-assessment platform mapping customer-pain signals (GitHub, escalations, incident.io, Slack) against E2E test coverage using an auditable scoring model; built with a daily AI agent ingestion pipeline and React/Vite dashboard, delivering leadership's first visibility into high-risk coverage gaps.
-- **Incremental Test-Coverage Guardrails:** Designed and rolled out incremental (patch) coverage gating via reusable GitHub Actions across ~100 backend repositories (IAM, Workspaces, Billing, Collections), increasing company-wide unit and integration test coverage from 42% to 73% in 3 months.
-- **Release Confidence & Automated Signoff:** Created a release-confidence score that holds back a tier rollout until it clears 95%. Automated daily-release analysis and summaries took over most of the ~4-5 hr manual signoff, a big part of how Postman now ships daily, in under an hour.
-- **App Warm-Boot Performance Gates:** Measured app warm-boot times through a Playwright -> CircleCI -> New Relic pipeline and turned them into release gates. Built the self-serve infra behind it so developers can trigger runs on demand across every OS, see how their PR affects performance, and compare it against earlier builds.
-- **Windows CI Cloudflare IP Synchronization:** Eliminated flaky Windows CI runner failures caused by Cloudflare allowlist race conditions by engineering an event-driven AWS Lambda + SQS pipeline to dynamically synchronize and flush ephemeral runner IPs.
-- **Operations & Infrastructure Reliability:** Migrated mission-critical on-call alerting and paging from Opsgenie to incident.io (schedules, routing, shared automation helpers); reduced E2E test setup latency by 80% (30s -> 6s) via parallel user provisioning, asynchronous lifecycle cleanup, and network response caching.
+- **Test Platform & CI/CD:** Built selective test execution for E2E suites: mapped source files to test specs using V8 coverage hashes and source maps to detect regressions early in development, cutting PR bug leakage from ~30% to under 10%.
+- **Runner Reliability:** Built an event-driven AWS Lambda and SQS pipeline to dynamically allowlist Windows runner IPs, resolving a Cloudflare API race condition during CI runs.
+- **Framework Modernization:** Led the migration of desktop and web E2E test suites from WebdriverIO to Playwright: eliminated legacy wrappers, halved test execution times, cut authoring time by 2x, and onboarded ~10 teams across Postman to provide faster feedback and easier debugging.
+- **AI & Agentic Systems (Triage):** Built an MCP server (`test-infra-mcp-server`) and LLM triage agents to diagnose flaky and failing tests and trigger CI runs; automatically investigates 30-50 CI failures weekly and resolves ~70% without manual triage. Integrated the server with Slack (`Quality-bot`) to allow engineers to trigger pipelines and inspect flaky test metrics directly.
+- **E2E Coverage Gaps Platform:** Built an agent-driven "E2E Coverage Gaps" platform: automatically maintains a feature registry from documentation, release notes, and PR diffs, cross-referencing customer signals from support tickets (CUE), incident.io, and Slack to highlight untested critical user flows and prioritize test coverage.
+- **Coverage Governance:** Rolled out incremental (patch) coverage gating via reusable GitHub Actions across ~70 backend repositories, requiring new code to meet test thresholds and lifting overall coverage from 42% to 68% in 3 months.
+- **Performance Guardrails (Confidence Scoring):** Built a release-confidence gating system requiring builds to pass a 95% quality threshold before rollout; automated daily release analysis and Slack summaries, cutting manual signoff time from ~4 hours to under 45 minutes.
+- **Performance Guardrails (Benchmarking):** Developed desktop app warm-boot benchmarking on CircleCI with New Relic telemetry; created a self-serve tool for engineers to test PR performance regressions against production baselines across macOS, Windows, and Linux.
+- **Operations:** Migrated team alerting and paging from Opsgenie to incident.io: simplified alert routing with de-duplication rules and added Cursor automations for triage.
 
 ### AccioJob - Data Structures & Algorithms Mentor
 Apr 2022 - Dec 2023
@@ -42,11 +37,11 @@ Apr 2022 - Dec 2023
 
 ## Skills
 
-- **Languages:** TypeScript, JavaScript, Node.js, Python, C++, Bash
-- **AI & Agentic Systems:** Model Context Protocol (MCP), LLM Agents, Multi-agent Triage, RAG, Cursor/Claude Automation APIs
-- **CI/CD & Build:** CircleCI, GitHub Actions, Nx monorepo, Yarn Berry, Selective/Change-based Execution, Docker
+- **Languages:** TypeScript, JavaScript, Python, C++, Bash
+- **AI & Agentic Systems:** Model Context Protocol (MCP), LLM Agents, Skills, Cursor/Claude Automation APIs
+- **CI/CD & Build:** CircleCI, GitHub Actions, npm/yarn, yarn workspaces, selective test execution
 - **Test Platforms:** Playwright, WebdriverIO, Puppeteer, Allure, NYC/Istanbul, V8 Coverage AST mapping
-- **Observability & Cloud:** New Relic (NRQL), AWS (Lambda, SQS, S3, Redshift), Looker, incident.io, Opsgenie, SonarQube
+- **Observability & Cloud:** New Relic (NRQL), AWS (Lambda, SQS, S3, Redshift), Looker, incident.io, Opsgenie
 - **Performance & Reliability:** Warm-boot & relaunch benchmarking, P-min regression gating, critical-path bundle-size gates
 - **Competitive Programming:** [LeetCode (max rating 2109)](https://leetcode.com/u/aviralgupta752/)
 
@@ -54,3 +49,8 @@ Apr 2022 - Dec 2023
 
 ### Indian Institute of Information Technology, Allahabad - B.Tech, Information Technology
 Jul 2019 - Jul 2023 | CGPA 8.53
+
+## Recognition
+
+> "Operated like a one-man army across multiple initiatives, embracing AI technologies into practical offerings... central to shifting Test Infra from a blocker to an enabler of feature releases."
+> - [Salil Gupta](https://www.linkedin.com/in/salil-gupta-33247a22/), Engineering Manager, Postman ([View quarterly reviews](https://aviralgupta752.github.io/Aviral-Resume/))
