@@ -143,18 +143,19 @@
 
   <header>
     <h1 class="name">Aviral Gupta</h1>
-    <div class="title-line">Software Engineer 2 &middot; Test Infrastructure &amp; Developer Productivity</div>
+    <div class="title-line">AI Agents &amp; MCP &middot; Test Infrastructure &middot; Release &amp; Performance Guardrails</div>
     <div class="contact">
       <a href="mailto:guptaavi352@gmail.com">guptaavi352@gmail.com</a>
       <span class="sep">&middot;</span>+91 7726924322
       <span class="sep">&middot;</span>India
       <span class="sep">&middot;</span><a href="https://www.linkedin.com/in/aviral-gupta-754341152/">linkedin.com/in/aviral-gupta-754341152</a>
+      <span class="sep">&middot;</span><a href="https://aviralgupta752.github.io/Aviral-Resume/" style="color:#0066cc;font-weight:700;">Workday Manager Reviews</a>
     </div>
   </header>
 
   <section>
     <h2>Summary</h2>
-    <p>Software Engineer at Postman on the Test Infrastructure &amp; Developer Productivity team. Over 3.5 years, focused on improving the developer experience of testing and shipping reliable Postman web and desktop applications. Built robust CI/CD pipelines, custom AI skills, and MCP servers to help engineers write, debug, and maintain tests efficiently, while eliminating test flakiness and ensuring releases are automated and dependable.</p>
+    <p>Software Engineer with 3.8 years on Postman&rsquo;s Test Infrastructure Platform team, focused on improving the developer experience of testing and shipping reliable Postman web and desktop apps. Builds AI agents and MCP servers that triage CI failures and explain regressions, release gates that block slow or unstable builds, and the Playwright and CI/CD platform engineers use to write and debug tests.</p>
   </section>
 
   <section>
@@ -165,43 +166,34 @@
         <span class="role"><span class="org">Postman</span> &mdash; Software Engineer 2</span>
         <span class="dates">Jan 2023 &ndash; Present</span>
       </div>
-      <div class="sub">Test Infrastructure &amp; Developer Productivity &middot; India</div>
-      <div class="group">
-        <div class="group-head">Test Platform &amp; CI/CD</div>
-        <ul>
-          <li>Built selective test execution for E2E suites: mapped source files to test specs using V8 coverage hashes and source maps to detect regressions early in development, cutting PR bug leakage from ~30% to under 10%.</li>
-          <li>Built an event-driven AWS Lambda and SQS pipeline to dynamically allowlist Windows runner IPs, resolving a Cloudflare API race condition during CI runs.</li>
-          <li>Led the migration of desktop and web E2E test suites from WebdriverIO to Playwright: eliminated legacy wrappers, halved test execution times, cut authoring time by 2x, and onboarded ~10 teams across Postman to provide faster feedback and easier debugging.</li>
-        </ul>
-      </div>
-
+      <div class="sub">Test Infrastructure Platform Team &middot; India</div>
       <div class="group">
         <div class="group-head">AI &amp; Agentic Systems</div>
         <ul>
-          <li>Built an MCP server (<code>test-infra-mcp-server</code>) and LLM triage agents to diagnose flaky and failing tests and trigger CI runs; automatically investigates <strong>30&ndash;50 CI failures weekly</strong> and <strong>resolves ~70% without manual triage</strong>. Integrated the server with Slack (<code>Quality-bot</code>) to allow engineers to trigger pipelines and inspect flaky test metrics directly.</li>
-          <li>Built an agent-driven &ldquo;E2E Coverage Gaps&rdquo; platform: automatically maintains a feature registry from documentation, release notes, and PR diffs, cross-referencing customer signals from support tickets (CUE), incident.io, and Slack to highlight untested critical user flows and prioritize test coverage.</li>
-        </ul>
-      </div>
-
-      <div class="group">
-        <div class="group-head">Coverage Governance</div>
-        <ul>
-          <li>Rolled out incremental (patch) coverage gating via reusable GitHub Actions across ~70 backend repositories, requiring new code to meet test thresholds and lifting overall coverage from <strong>42% to 68% in 3 months</strong>.</li>
+          <li>Built an MCP server (<code>test-infra-mcp-server</code>) and LLM triage agents that diagnose failing CI runs and re-trigger them; they investigate <strong>30&ndash;50 failures a week</strong> and <strong>resolve ~70% without manual triage</strong>, also exposed in Slack (<code>Quality-bot</code>).</li>
+          <li>Flaky specs arrived with no root cause or owner, so all landed on Test Infra. Built a weekly digest: an agent reads screenshots, failed requests and logs from AWS S3 via MCP tool calls, groups specs by root cause, labels each <strong>product, test, or infra</strong> with verified evidence, and tags the owning squad&rsquo;s on-call (<strong>12+ squads</strong>). One week: <strong>80 flaky specs became 41 issues</strong>, including <strong>7 real product bugs</strong> (e.g., signup API returning 400/500).</li>
+          <li>Built an agent-driven &ldquo;E2E Coverage Gaps&rdquo; platform that keeps a feature registry from docs, release notes and PR diffs and flags untested critical flows using support tickets, incidents and Slack. Adopted company-wide as a <strong>blocking PR guardrail</strong> for teams below <strong>95% E2E coverage</strong>: company coverage rose from <strong>50% to 74%</strong>, the pilot org from <strong>52% to 96%</strong>.</li>
         </ul>
       </div>
 
       <div class="group">
         <div class="group-head">Performance &amp; Release Guardrails</div>
         <ul>
-          <li>Built a release-confidence gating system requiring builds to pass a <strong>95% quality threshold</strong> before rollout; automated daily release analysis and Slack summaries, cutting manual signoff time from <strong>~4 hours to under 45 minutes</strong>.</li>
-          <li>Developed desktop app warm-boot benchmarking on CircleCI with New Relic telemetry; created a self-serve tool for engineers to test PR performance regressions against production baselines across macOS, Windows, and Linux.</li>
+          <li>Built a <strong>blocking performance gate on every desktop release</strong>: each build is launched 200 times on macOS and Windows and compared with the version customers use today and with last week&rsquo;s builds; a slowdown over <strong>100&nbsp;ms (macOS) / 150&nbsp;ms (Windows)</strong> stops the release. Extended it to everyday user flows such as switching workspaces via Playwright timing checks.</li>
+          <li>Made the gate trustworthy on shared CI machines, whose speed varies from one VM to the next: cut false alarms from <strong>17.7% to 6.3% (macOS)</strong> and <strong>15.3% to 3.5% (Windows)</strong> while catching more real slowdowns (68% to 81% on Windows), by comparing only identical hardware and discounting unusually fast or slow machines.</li>
+          <li>Added an AI agent that investigates every slower release: it reads app logs, network logs and CPU/memory profiles from S3, says whether the slowdown is real or caused by the test machine, and names the likely change and owning squad. Its first run showed a <strong>+682&nbsp;ms</strong> alert came from the measurement setup, not the app (real change: +23&nbsp;ms).</li>
+          <li>Built a release-confidence gate that blocks rollout below a <strong>95% E2E quality threshold</strong>, with automated daily release analysis and Slack summaries, cutting manual sign-off from <strong>~4 hours to under 45 minutes</strong>.</li>
         </ul>
       </div>
 
       <div class="group">
-        <div class="group-head">Operations</div>
+        <div class="group-head">Test Platform &amp; CI/CD</div>
         <ul>
-          <li>Migrated team alerting and paging from Opsgenie to incident.io: simplified alert routing with de-duplication rules and added Cursor automations for triage.</li>
+          <li>PRs ran a costly E2E suite from hand-kept test mappings, yet frontend bugs still leaked into mainline. Built coverage-based selective execution: an hourly job maps each web and desktop source file to the 1,300+ Playwright specs that run it (V8 coverage + source maps), so a PR runs only the specs its diff reaches, blocks merge on first-time failures, and stops new flaky specs. Cut PR bug leakage from <strong>~30% to under 10%</strong>.</li>
+          <li>Hardened selection: scoped test-helper and <code>package.json</code> edits (<strong>~75% of 17,481 specs</strong> picked across 200 PRs) to specs using the changed code (e.g., <strong>845 to 18 specs</strong>), made shared-suite specs (<strong>~25% of the suite</strong>) selectable, lifted a 250-spec CI cap, and blocked publishing a broken map after a WAF rule silently emptied it for six weeks.</li>
+          <li>Parallel Windows CI runners had to be allowlisted in a 1,000-IP Cloudflare group whose API raced on concurrent writes; built an AWS Lambda + SQS queue that adds and removes runner IPs reliably.</li>
+          <li>Led the migration of desktop and web E2E suites from WebdriverIO to Playwright: <strong>halved test execution time</strong>, <strong>cut authoring time 2x</strong>, and onboarded ~10 teams.</li>
+          <li>Rolled out patch-coverage gating via reusable GitHub Actions across ~70 backend repos so new code must meet test thresholds, lifting coverage from <strong>42% to 68% in 3 months</strong>.</li>
         </ul>
       </div>
     </div>
@@ -209,12 +201,12 @@
 
   <section>
     <h2>Skills</h2>
+    <div class="skill"><span class="label">AI &amp; Agentic Systems:</span> <span class="val">Model Context Protocol (MCP), LLM agents, agent skills, Claude/Cursor automation APIs</span></div>
     <div class="skill"><span class="label">Languages:</span> <span class="val">TypeScript, JavaScript, Python, C++, Bash</span></div>
-    <div class="skill"><span class="label">AI &amp; Agentic Systems:</span> <span class="val">Model Context Protocol (MCP), LLM Agents, Skills, Cursor/Claude Automation APIs</span></div>
-    <div class="skill"><span class="label">CI/CD &amp; Build:</span> <span class="val">CircleCI, GitHub Actions, npm/yarn, yarn workspaces, selective test execution</span></div>
-    <div class="skill"><span class="label">Test Platforms:</span> <span class="val">Playwright, WebdriverIO, Puppeteer, Allure, NYC/Istanbul, V8 Coverage AST mapping</span></div>
-    <div class="skill"><span class="label">Observability &amp; Cloud:</span> <span class="val">New Relic (NRQL), AWS (Lambda, SQS, S3, Redshift), Looker, incident.io, Opsgenie</span></div>
-    <div class="skill"><span class="label">Performance &amp; Reliability:</span> <span class="val">Warm-boot &amp; relaunch benchmarking, P-min regression gating, critical-path bundle-size gates</span></div>
+    <div class="skill"><span class="label">Test Platforms:</span> <span class="val">Playwright, WebdriverIO, Puppeteer, Allure, NYC/Istanbul, V8 coverage mapping</span></div>
+    <div class="skill"><span class="label">Performance &amp; Reliability:</span> <span class="val">App launch benchmarking, statistical regression gating, CPU/network throttling, bundle-size gates</span></div>
+    <div class="skill"><span class="label">CI/CD &amp; Build:</span> <span class="val">GitHub Actions, CircleCI, npm/yarn workspaces, selective test execution</span></div>
+    <div class="skill"><span class="label">Observability &amp; Cloud:</span> <span class="val">New Relic (NRQL), AWS (Lambda, SQS, S3, Redshift), Looker, incident.io</span></div>
     <div class="skill"><span class="label">Competitive Programming:</span> <span class="val"><a href="https://leetcode.com/u/aviralgupta752/">LeetCode (max rating 2109)</a></span></div>
   </section>
 
@@ -227,14 +219,6 @@
       </div>
       <div class="sub">CGPA 8.53</div>
     </div>
-  </section>
-
-  <section>
-    <h2>Recognition</h2>
-    <blockquote class="quote" style="padding: 4px 10px; font-size: 10.5px;">
-      &ldquo;Operated like a one-man army across multiple initiatives, embracing AI technologies into practical offerings... central to shifting Test Infra from a blocker to an enabler of feature releases.&rdquo;
-      <span class="attrib" style="margin-top: 3px;">&mdash; <a href="https://www.linkedin.com/in/salil-gupta-33247a22/">Salil Gupta</a>, Engineering Manager, Postman &middot; <a href="https://aviralgupta752.github.io/Aviral-Resume/" class="review-link">View quarterly reviews &rarr;</a></span>
-    </blockquote>
   </section>
 
 </div>

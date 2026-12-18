@@ -5,7 +5,7 @@
 % Compatible with Tectonic & pdflatex
 %-------------------------
 
-\documentclass[9.5pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -23,7 +23,7 @@
 \fi
 
 % Geometry: margins tuned for balanced single-page presentation
-\usepackage[top=13mm, bottom=13mm, left=12mm, right=12mm]{geometry}
+\usepackage[top=10mm, bottom=10mm, left=11mm, right=11mm]{geometry}
 
 % Color definitions
 \definecolor{accent}{HTML}{0E7490}
@@ -39,16 +39,18 @@
 \urlstyle{same}
 \raggedbottom
 \raggedright
+\setlength{\parindent}{0pt}
 
-% Section formatting
-\titleformat{\section}{
-  \vspace{1pt}\scshape\raggedright\normalsize\bfseries\color{accent}
-}{}{0em}{}[\color{accent}\titlerule \vspace{-1pt}]
+% Section formatting: small caps heading with a thin rule, consistent spacing
+\titleformat{\section}{\scshape\raggedright\large\bfseries\color{accent}}{}{0em}{}[\vspace{1pt}{\color{accent!50}\titlerule}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
 
-% Bullet item definition
-\newcommand{\resumeItem}[1]{
-  \item\small{{#1}}
-}
+% Sub-group heading inside an experience entry
+\newcommand{\resumeGroup}[1]{\vspace{4pt}{\small\bfseries\color{accent}#1}\par\vspace{2pt}}
+
+% Bullet list + item
+\newenvironment{resumeList}{\begin{itemize}[leftmargin=11pt, topsep=0pt, itemsep=1.5pt, parsep=0pt, partopsep=0pt]}{\end{itemize}}
+\newcommand{\resumeItem}[1]{\item\small{#1}}
 
 \renewcommand\labelitemi{{\color{accent}$\vcenter{\hbox{\tiny$\bullet$}}$}}
 
@@ -57,96 +59,67 @@
 
 %----------HEADING----------
 \begin{center}
-    {\fontsize{18}{20}\selectfont \textbf{\scshape Aviral Gupta}} \\[2.5pt]
-    {\small \textbf{\color{accent} SOFTWARE ENGINEER 2 \ $\cdot$ \ TEST INFRASTRUCTURE \& DEVELOPER PRODUCTIVITY}} \\[3pt]
-    \small \href{mailto:guptaavi352@gmail.com}{guptaavi352@gmail.com} \ $|$ \ 
-    +91 7726924322 \ $|$ \ 
-    India \ $|$ \ 
-    \href{https://www.linkedin.com/in/aviral-gupta-754341152/}{linkedin.com/in/aviral-gupta-754341152}
+    {\fontsize{20}{22}\selectfont \textbf{\scshape Aviral Gupta}} \\[3pt]
+    {\normalsize \color{accent} AI Agents \& MCP \ $\cdot$ \ Test Infrastructure \ $\cdot$ \ Release \& Performance Guardrails} \\[3pt]
+    \small \href{mailto:guptaavi352@gmail.com}{guptaavi352@gmail.com} \ $|$ \
+    +91 7726924322 \ $|$ \
+    India \ $|$ \
+    \href{https://www.linkedin.com/in/aviral-gupta-754341152/}{linkedin.com/in/aviral-gupta-754341152} \ $|$ \
+    \href{https://aviralgupta752.github.io/Aviral-Resume/}{\textcolor{linkblue}{\textbf{Workday Manager Reviews}}}
 \end{center}
-\vspace{-6pt}
+\vspace{-8pt}
 
 %-----------SUMMARY-----------
 \section{Summary}
-\vspace{2pt}
 {\small
-Software Engineer at Postman on the Test Infrastructure \& Developer Productivity team. Over 3.5 years, focused on improving the developer experience of testing and shipping reliable Postman web and desktop applications. Built robust CI/CD pipelines, custom AI skills, and MCP servers to help engineers write, debug, and maintain tests efficiently, while eliminating test flakiness and ensuring releases are automated and dependable.
-}
-\vspace{-1pt}
+Software Engineer with 3.8 years on Postman's Test Infrastructure Platform team, focused on improving the developer experience of testing and shipping reliable Postman web and desktop apps. Builds AI agents and MCP servers that triage CI failures and explain regressions, release gates that block slow or unstable builds, and the Playwright and CI/CD platform engineers use to write and debug tests.
+\par}
 
 %-----------EXPERIENCE-----------
 \section{Experience}
-  \vspace{0pt}
-  \noindent\textbf{Postman} \hfill \textbf{Jan 2023 -- Present} \\
-  \textit{\small Software Engineer 2 --- Test Infrastructure \& Developer Productivity} \hfill \textit{\small India} \\
-  \vspace{-1pt}
+  \textbf{Postman} \hfill \textbf{Jan 2023 -- Present} \\
+  \textit{\small Software Engineer 2 --- Test Infrastructure Platform Team} \hfill \textit{\small India}
 
-  \vspace{2pt}
-  \textbf{\small\color{darkink} Test Platform \& CI/CD}
-  \begin{itemize}[leftmargin=12pt, topsep=2pt, itemsep=2pt, parsep=0pt]
-    \resumeItem{Built selective test execution for E2E suites: mapped source files to test specs using V8 coverage hashes and source maps to detect regressions early in development, cutting PR bug leakage from $\sim$30\% to under 10\%.}
-    \resumeItem{Built an event-driven AWS Lambda and SQS pipeline to dynamically allowlist Windows runner IPs, resolving a Cloudflare API race condition during CI runs.}
-    \resumeItem{Led the migration of desktop and web E2E test suites from WebdriverIO to Playwright: eliminated legacy wrappers, halved test execution times, cut authoring time by 2x, and onboarded $\sim$10 teams across Postman to provide faster feedback and easier debugging.}
-  \end{itemize}
+  \resumeGroup{AI \& Agentic Systems}
+  \begin{resumeList}
+    \resumeItem{Built an MCP server (\texttt{test-infra-mcp-server}) and LLM triage agents that diagnose failing CI runs and re-trigger them; they investigate \textbf{30--50 failures a week} and \textbf{resolve $\sim$70\% without manual triage}, also exposed in Slack (\texttt{Quality-bot}).}
+    \resumeItem{Flaky specs arrived with no root cause or owner, so all landed on Test Infra. Built a weekly digest: an agent reads screenshots, failed requests and logs from AWS S3 via MCP tool calls, groups specs by root cause, labels each \textbf{product, test, or infra} with verified evidence, and tags the owning squad's on-call (\textbf{12+ squads}). One week: \textbf{80 flaky specs became 41 issues}, including \textbf{7 real product bugs} (e.g., signup API returning 400/500).}
+    \resumeItem{Built an agent-driven ``E2E Coverage Gaps'' platform that keeps a feature registry from docs, release notes and PR diffs and flags untested critical flows using support tickets, incidents and Slack. Adopted company-wide as a \textbf{blocking PR guardrail} for teams below \textbf{95\% E2E coverage}: company coverage rose from \textbf{50\% to 74\%}, the pilot org from \textbf{52\% to 96\%}.}
+  \end{resumeList}
 
-  \vspace{2.5pt}
-  \textbf{\small\color{darkink} AI \& Agentic Systems}
-  \begin{itemize}[leftmargin=12pt, topsep=2pt, itemsep=2pt, parsep=0pt]
-    \resumeItem{Built an MCP server (\texttt{test-infra-mcp-server}) and LLM triage agents to diagnose flaky and failing tests and trigger CI runs; automatically investigates \textbf{30--50 CI failures weekly} and \textbf{resolves $\sim$70\% without manual triage}. Integrated the server with Slack (\texttt{Quality-bot}) to allow engineers to trigger pipelines and inspect flaky test metrics directly.}
-    \resumeItem{Built an agent-driven ``E2E Coverage Gaps'' platform: automatically maintains a feature registry from documentation, release notes, and PR diffs, cross-referencing customer signals from support tickets (CUE), incident.io, and Slack to highlight untested critical user flows and prioritize test coverage.}
-  \end{itemize}
+  \resumeGroup{Performance \& Release Guardrails}
+  \begin{resumeList}
+    \resumeItem{Built a \textbf{blocking performance gate on every desktop release}: each build is launched 200 times on macOS and Windows and compared with the version customers use today and with last week's builds; a slowdown over \textbf{100\,ms (macOS) / 150\,ms (Windows)} stops the release. Extended it to everyday user flows such as switching workspaces via Playwright timing checks.}
+    \resumeItem{Made the gate trustworthy on shared CI machines, whose speed varies from one VM to the next: cut false alarms from \textbf{17.7\% to 6.3\% (macOS)} and \textbf{15.3\% to 3.5\% (Windows)} while catching more real slowdowns (68\% to 81\% on Windows), by comparing only identical hardware and discounting unusually fast or slow machines.}
+    \resumeItem{Added an AI agent that investigates every slower release: it reads app logs, network logs and CPU/memory profiles from S3, says whether the slowdown is real or caused by the test machine, and names the likely change and owning squad. Its first run showed a \textbf{+682\,ms} alert came from the measurement setup, not the app (real change: +23\,ms).}
+    \resumeItem{Built a release-confidence gate that blocks rollout below a \textbf{95\% E2E quality threshold}, with automated daily release analysis and Slack summaries, cutting manual sign-off from \textbf{$\sim$4 hours to under 45 minutes}.}
+  \end{resumeList}
 
-  \vspace{2.5pt}
-  \textbf{\small\color{darkink} Coverage Governance}
-  \begin{itemize}[leftmargin=12pt, topsep=2pt, itemsep=2pt, parsep=0pt]
-    \resumeItem{Rolled out incremental (patch) coverage gating via reusable GitHub Actions across $\sim$70 backend repositories, requiring new code to meet test thresholds and lifting overall coverage from \textbf{42\% to 68\% in 3 months}.}
-  \end{itemize}
-
-  \vspace{2.5pt}
-  \textbf{\small\color{darkink} Performance \& Release Guardrails}
-  \begin{itemize}[leftmargin=12pt, topsep=2pt, itemsep=2pt, parsep=0pt]
-    \resumeItem{Built a release-confidence gating system requiring builds to pass a \textbf{95\% quality threshold} before rollout; automated daily release analysis and Slack summaries, cutting manual signoff time from \textbf{$\sim$4 hours to under 45 minutes}.}
-    \resumeItem{Developed desktop app warm-boot benchmarking on CircleCI with New Relic telemetry; created a self-serve tool for engineers to test PR performance regressions against production baselines across macOS, Windows, and Linux.}
-  \end{itemize}
-
-  \vspace{3.5pt}
-  \textbf{\small\color{darkink} Operations}
-  \begin{itemize}[leftmargin=12pt, topsep=2pt, itemsep=2pt, parsep=0pt]
-    \resumeItem{Migrated team alerting and paging from Opsgenie to incident.io: simplified alert routing with de-duplication rules and added Cursor automations for triage.}
-  \end{itemize}
-\vspace{-1pt}
+  \resumeGroup{Test Platform \& CI/CD}
+  \begin{resumeList}
+    \resumeItem{PRs ran a costly E2E suite from hand-kept test mappings, yet frontend bugs still leaked into mainline. Built coverage-based selective execution: an hourly job maps each web and desktop source file to the 1,300+ Playwright specs that run it (V8 coverage + source maps), so a PR runs only the specs its diff reaches, blocks merge on first-time failures, and stops new flaky specs. Cut PR bug leakage from \textbf{$\sim$30\% to under 10\%}.}
+    \resumeItem{Hardened selection: scoped test-helper and \texttt{package.json} edits (\textbf{$\sim$75\% of 17,481 specs} picked across 200 PRs) to specs using the changed code (e.g., \textbf{845 to 18 specs}), made shared-suite specs (\textbf{$\sim$25\% of the suite}) selectable, lifted a 250-spec CI cap, and blocked publishing a broken map after a WAF rule silently emptied it for six weeks.}
+    \resumeItem{Parallel Windows CI runners had to be allowlisted in a 1,000-IP Cloudflare group whose API raced on concurrent writes; built an AWS Lambda + SQS queue that adds and removes runner IPs reliably.}
+    \resumeItem{Led the migration of desktop and web E2E suites from WebdriverIO to Playwright: \textbf{halved test execution time}, \textbf{cut authoring time 2x}, and onboarded $\sim$10 teams.}
+    \resumeItem{Rolled out patch-coverage gating via reusable GitHub Actions across $\sim$70 backend repos so new code must meet test thresholds, lifting coverage from \textbf{42\% to 68\% in 3 months}.}
+  \end{resumeList}
 
 %-----------SKILLS-----------
 \section{Skills}
-\vspace{2pt}
-\begin{itemize}[leftmargin=0in, label={}, topsep=2pt, itemsep=2pt, parsep=0pt]
-    \item \small{
-     \textbf{Languages:} {TypeScript, JavaScript, Python, C++, Bash} \\
-     \textbf{AI \& Agentic Systems:} {Model Context Protocol (MCP), LLM Agents, Skills, Cursor/Claude Automation APIs} \\
-     \textbf{CI/CD \& Build:} {CircleCI, GitHub Actions, npm/yarn, yarn workspaces, selective test execution} \\
-     \textbf{Test Platforms:} {Playwright, WebdriverIO, Puppeteer, Allure, NYC/Istanbul, V8 Coverage AST mapping} \\
-     \textbf{Observability \& Cloud:} {New Relic (NRQL), AWS (Lambda, SQS, S3, Redshift), Looker, incident.io, Opsgenie} \\
-     \textbf{Performance \& Reliability:} {Warm-boot \& relaunch benchmarking, P-min regression gating, critical-path bundle-size gates} \\
-     \textbf{Competitive Programming:} {\href{https://leetcode.com/u/aviralgupta752/}{LeetCode (max rating 2109)}}
-    }
-\end{itemize}
-\vspace{-3pt}
+{\small\setlength{\baselineskip}{13.5pt}
+\textbf{AI \& Agentic Systems:} Model Context Protocol (MCP), LLM agents, agent skills, Claude/Cursor automation APIs \\
+\textbf{Languages:} TypeScript, JavaScript, Python, C++, Bash \\
+\textbf{Test Platforms:} Playwright, WebdriverIO, Puppeteer, Allure, NYC/Istanbul, V8 coverage mapping \\
+\textbf{Performance \& Reliability:} App launch benchmarking, statistical regression gating, CPU/network throttling, bundle-size gates \\
+\textbf{CI/CD \& Build:} GitHub Actions, CircleCI, npm/yarn workspaces, selective test execution \\
+\textbf{Observability \& Cloud:} New Relic (NRQL), AWS (Lambda, SQS, S3, Redshift), Looker, incident.io \\
+\textbf{Competitive Programming:} \href{https://leetcode.com/u/aviralgupta752/}{\textcolor{linkblue}{LeetCode (max rating 2109)}}
+\par}
 
 %-----------EDUCATION-----------
 \section{Education}
-  \vspace{1pt}
-  \noindent\textbf{Indian Institute of Information Technology, Allahabad} \hfill \textbf{Jul 2019 -- Jul 2023} \\
+  \textbf{Indian Institute of Information Technology, Allahabad} \hfill \textbf{Jul 2019 -- Jul 2023} \\
   \textit{\small B.Tech, Information Technology \ $|$ \ CGPA 8.53} \hfill \textit{\small India}
-\vspace{-1pt}
-
-%-----------RECOGNITION-----------
-\section{Recognition}
-\vspace{2pt}
-{\small
-``\textit{Operated like a one-man army across multiple initiatives, embracing AI technologies into practical offerings\dots central to shifting Test Infra from a blocker to an enabler of feature releases.}'' \\
-\vspace{1pt}
-\hspace*{8pt}\textbf{--- Salil Gupta}, Engineering Manager, Postman \ $\cdot$ \ \href{https://aviralgupta752.github.io/Aviral-Resume/}{\textbf{\textcolor{linkblue}{View quarterly reviews $\rightarrow$}}}
-}
 
 %-------------------------------------------
 \end{document}
